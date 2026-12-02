@@ -1,0 +1,5 @@
+make this component more beautiful, modern, industry level standard, and responsive. Add icons from lucid and animations from framer motion when necessary.. The colors are set in tailwind config as primary, primaryDark and primaryLight.  The dark mode background colors are dark, dark-surface and dark-elevated. MAINTAIN ALL IMPORTS AND CURRENT FUNCTIONALITY
+
+
+give me the admin/categories page, which includes the CRUD for categories. I'll send the relevant code for reference. Focus on making the functionalities work perfectly, i'll improve the appearance later.
+

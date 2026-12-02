@@ -1,0 +1,4 @@
+Monnify Dashboard
+Go to Developers → Webhook URLs
+Set Transaction Completion Notification URL: https://yourdomain.com/api/webhooks/monnify
+Save & test (Monnify has a test webhook button)

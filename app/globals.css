@@ -1,0 +1,118 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --color-primary: #2e7d32;
+  --color-primary-dark: #1b5e20;
+  --color-primary-light: #7cb342;
+  --color-secondary: #f26b21;
+  --color-accent: #6a2c91;
+  --color-accent-light: #9b59b6;
+  --color-accent-dark: #4a1f66;
+  --color-background: #fffbf5;
+  --color-background-alt: #f5f1e9;
+  --color-body-text: #1b1b1b;
+  --color-muted: #5f6b5f;
+  --color-border: #e3ded4;
+  --color-success: #2e7d32;
+  --color-error: #b42318;
+  --color-warning: #b45309;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-body-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ===== Scrollbar (Webkit browsers) ===== */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1; /* light mode track */
+}
+
+::-webkit-scrollbar-thumb {
+  background: #b0b0b0; /* light mode thumb */
+  border-radius: 999px;
+  border: 2px solid #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9a9a9a;
+}
+
+/* ===== Dark mode ===== */
+.dark ::-webkit-scrollbar-track {
+  background: #0f0f12; /* dark */
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #2a2a32; /* dark grey */
+  border: 2px solid #0f0f12;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #3a3a45;
+}
+
+/* If you need custom styles */
+.embla {
+  overflow: hidden;
+}
+
+.embla__container {
+  display: flex;
+}
+
+.embla__slide {
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+@layer components {
+  .site-container { @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10; }
+  .nav-link { @apply text-sm font-semibold text-muted transition-colors hover:text-primary; }
+  .primary-button { @apply inline-flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 font-bold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-primaryDark; }
+  .secondary-button { @apply inline-flex items-center justify-center gap-2 rounded-full border border-primary bg-transparent px-5 py-3 font-bold text-primary transition hover:-translate-y-0.5 hover:bg-primary hover:text-white; }
+  .eyebrow { @apply text-xs font-bold uppercase tracking-[0.2em] text-secondary; }
+  .section-title { @apply mt-3 text-4xl font-bold tracking-tight text-ink sm:text-5xl; }
+  .filter-chip { @apply rounded-full border border-border bg-white px-4 py-2.5 text-sm font-semibold text-muted transition hover:border-primary hover:text-primary; }
+  .filter-chip-active { @apply border-primary bg-primary text-white hover:bg-primaryDark hover:text-white; }
+  .control-input { @apply min-h-12 rounded-2xl border border-border bg-white px-4 text-sm text-ink outline-none transition focus:border-primary focus:ring-2 focus:ring-primary; }
+  .control-input input { @apply min-w-0 flex-1 bg-transparent outline-none placeholder:text-muted; }
+  .action-button { @apply inline-flex items-center justify-center rounded-full px-3.5 py-2 text-xs font-bold transition hover:-translate-y-0.5; }
+  .branch-card { transition: transform 180ms ease, box-shadow 180ms ease; }
+  .branch-card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(46, 125, 50, 0.12); }
+  .hero-pattern { background: linear-gradient(135deg, #fffaf1 0%, #f5f7ea 52%, #fff4e7 100%); }
+  .hero-logo-glow { @apply absolute left-1/2 top-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-secondary blur-3xl; }
+  .floating-leaf { @apply absolute z-20 flex h-10 w-10 items-center justify-center rounded-full bg-white/70 text-primary shadow-lg; animation: float 4s ease-in-out infinite; }
+  .leaf-one { right: 4%; top: 18%; color: var(--color-secondary); }
+  .leaf-two { bottom: 18%; left: 4%; animation-delay: 1s; color: var(--color-primary-light); }
+  .leaf-three { right: 20%; bottom: 3%; animation-delay: 1.8s; color: var(--color-accent); }
+  .info-panel { @apply rounded-3xl border border-border bg-white p-6; }
+  .footer-heading { @apply mb-4 text-sm font-bold uppercase tracking-[0.15em] text-ink; }
+  .gallery-placeholder { @apply flex min-h-40 items-center justify-center rounded-3xl bg-secondary text-center text-sm font-bold uppercase tracking-widest text-primary-light; }
+}
+
+@keyframes float { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-10px) rotate(5deg); } }

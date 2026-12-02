@@ -1,0 +1,82 @@
+app/
+  api/
+    ├── admin/                          # ← ALL admin-only endpoints (CRUD + admin lists/dashboards)
+    │   ├── categories/
+    │   │   ├── route.ts                # POST create, GET list all categories (admin view)
+    │   │   └── [id]/
+    │   │       └── route.ts            # GET single, PATCH update, DELETE
+    │   │
+    │   ├── items/
+    │   │   ├── route.ts                # POST create product, GET admin product list (with unpublished/low-stock/etc)
+    │   │   └── [id]/
+    │   │       └── route.ts            # GET/PATCH/DELETE single product (admin view)
+    │   │
+    │   ├── orders/
+    │   │   ├── route.ts                # GET filtered order list (all users, status, date range…)
+    │   │   └── [orderNumber]/
+    │   │       └── route.ts            # GET single order + full details + status history
+    │   │
+    │   ├── users/
+    │   │   ├── route.ts                # GET list users, PATCH bulk actions (role, ban, etc.)
+    │   │   └── [id]/
+    │   │       └── route.ts            # GET/PATCH/DELETE single user (admin)
+    │   │
+    │   ├── tickets/
+    │   │   ├── route.ts                # GET all open tickets, POST create ticket (admin can create too)
+    │   │   └── [id]/
+    │   │       └── route.ts            # GET single ticket, PATCH (reply, assign, change status, close…)
+    │   │
+    │   └── payments/                   # ← NEW: Admin payment management (logs, refunds, disputes)
+    │       ├── route.ts                # GET transaction logs (all payments, filters by status/user/date)
+    │       └── [transactionId]/
+    │           └── route.ts            # GET single transaction details, POST initiate refund
+    │
+    ├── auth/                           # Authentication endpoints (if you implement them manually)
+    │   ├── login/
+    │   │   └── route.ts                # POST login
+    │   ├── register/
+    │   │   └── route.ts                # POST register
+    │   ├── verify-email/
+    │   │   └── route.ts                # POST/GET email verification
+    │   ├── forgot-password/
+    │   │   └── route.ts
+    │   └── reset-password/
+    │       └── route.ts
+    │
+    ├── cart/                           # Shopping cart (guest + logged-in)
+    │   └── route.ts                    # GET current cart, PATCH add/update/remove item, DELETE clear cart
+    │
+    ├── items/                          # Public product catalog – read-only for everyone
+    │   ├── route.ts                    # GET list + search + filters + pagination + sorting
+    │   └── [slug]/
+    │       └── route.ts                # GET single product detail (PDP data)
+    │
+    ├── orders/                         # User-facing order creation & history
+    │   ├── route.ts                    # POST create order (checkout), GET list my orders
+    │   └── [orderNumber]/
+    │       └── route.ts                # GET single order details (only if owned by user)
+    │
+    ├── payments/                       # ← NEW: Payment initiation & verification (tied to Monnify)
+    │   ├── route.ts                    # POST initiate payment (for order/cart), GET payment status
+    │   └── [transactionId]/
+    │       └── route.ts                # GET verify single transaction (post-payment callback)
+    │
+    ├── webhooks/                       # ← NEW: Isolated inbound webhooks (from Monnify or others)
+    │   └── monnify/
+    │       └── route.ts                # POST Monnify webhook (payment notifications, verify signature)
+    │
+    └── user/                           # Authenticated user’s own data & actions
+        ├── profile/
+        │   └── route.ts                # GET/PATCH profile (name, avatar, phone, email prefs…)
+        │
+        ├── addresses/
+        │   └── route.ts                # GET list, POST add, PATCH update, DELETE, set default
+        │
+        ├── wishlist/
+        │   └── route.ts                # GET list, POST add item, DELETE remove item
+        │
+        ├── tickets/
+        │   └── route.ts                # GET my support tickets, POST create new ticket
+        │
+        └── payment-methods/            # ← NEW: Manage saved cards/payment methods via Monnify tokens
+            └── route.ts                # GET list saved methods, POST add new (tokenize card), DELETE remove

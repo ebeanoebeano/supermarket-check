@@ -1,0 +1,44 @@
+app/
+├── api/
+│   ├── auth/
+│   │   ├── register/
+│   │   │   └── route.ts
+│   │   ├── login/
+│   │   │   └── route.ts
+│   │   ├── change-password/
+│   │   │   └── route.ts
+│   │   └── delete-account/
+│   │       └── route.ts
+│   ├── user/
+│   │   ├── profile/
+│   │   │   └── route.ts
+│   │   ├── wishlist/
+│   │   │   └── route.ts
+│   │   ├── purchases/
+│   │   │   └── route.ts
+│   │   └── support-ticket/
+│   │       └── route.ts
+│   ├── admin/
+│   │   ├── items/
+│   │   │   ├── [id]/
+│   │   │   │   └── route.ts
+│   │   │   └── route.ts
+│   │   ├── categories/
+│   │   │   ├── [id]/
+│   │   │   │   └── route.ts
+│   │   │   └── route.ts
+│   │   └── users/
+│   │       ├── [id]/
+│   │       │   └── route.ts
+│   │       └── route.ts
+│   └── orders/
+│       └── route.ts        // Suggested for purchase creation
+├── lib/
+│   ├── db.ts               // Mongoose connection
+│   └── auth.ts             // JWT middleware + helpers
+└── models/                     // Same as before (User, Item, Category, Order, Ticket)
+    ├── User.ts
+    ├── Item.ts
+    ├── Category.ts
+    ├── Order.ts
+    └── Ticket.ts
